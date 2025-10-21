@@ -1,0 +1,68 @@
+@startuml Student
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+class Student <<entity>> {
+  {field} - name : string
+  {field} - age : int
+  {field} - rollNo : string
+  {field} - gpa : float
+  
+  {method} + <<constructor>> Student()
+  {method} + <<constructor>> Student(n:string, a:int, r:string, g:float)
+  {method} + <<destructor>> ~Student()
+  
+  {method} + setName(n:string) : void
+  {method} + setAge(a:int) : void {validation}
+  {method} + setRollNo(r:string) : void
+  {method} + setGpa(g:float) : void {validation}
+  
+  {method} + getName() : string {query}
+  {method} + getAge() : int {query}
+  {method} + getRollNo() : string {query}
+  {method} + getGpa() : float {query}
+  
+  {method} + displayInfo() : void
+  {method} + calculateGrade() : char
+}
+
+note right of Student
+  *Stereotype:* <<entity>>
+  *Responsibility:* 
+  Manages student academic data
+  with encapsulated validation
+end note
+
+note right of Student::setAge
+  *Precondition:* age > 0 && age < 100
+  *Postcondition:* age updated or error shown
+  *Constraint:* {age must be positive integer}
+end note
+
+note right of Student::setGpa
+  *Precondition:* gpa >= 0.0 && gpa <= 4.0
+  *Postcondition:* gpa updated or error shown
+  *Constraint:* {0.0 ≤ gpa ≤ 4.0}
+end note
+
+note right of Student::calculateGrade
+  *Algorithm:*
+  • A: gpa ≥ 3.7
+  • B: 3.0 ≤ gpa < 3.7
+  • C: 2.0 ≤ gpa < 3.0
+  • F: gpa < 2.0
+  *Complexity:* O(1)
+end note
+
+note bottom of Student
+  *Design Patterns Applied:*
+  • Encapsulation (private fields + public interface)
+  • Data Validation (defensive programming)
+  • Single Responsibility Principle
+  
+  *Object Lifecycle:*
+  Creation → Initialization → Usage → Destruction
+end note
+
+@enduml
